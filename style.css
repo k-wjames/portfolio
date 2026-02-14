@@ -67,18 +67,18 @@ body {
 }
 
 .contact-info-row {
-  display: inline-flex; /* shrink-wrap the content */
-  gap: 1.5rem;
+  display: flex;
+  flex-direction: column; /* mobile-first: stacked */
+  align-items: center;
+  gap: 0.75rem;
   font-size: 1rem;
   color: #ffffff;
-  align-items: center;
   padding: 0.5rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
   transition: border-color 0.3s ease, background-color 0.3s ease;
-
-  /* center horizontally */
-  margin: 1.5rem auto 0 auto; /* top margin + auto left/right */
+  margin: 1.5rem auto 0 auto; /* centered */
+  max-width: fit-content; /* shrink to fit content */
 }
 
 .contact-info-row:hover {
@@ -92,17 +92,25 @@ body {
   position: relative;
 }
 
-.contact-info-row p:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 1px;
-  height: 60%;
-  background-color: rgba(255, 255, 255, 0.3);
+/* Vertical line separator only on desktop/tablet */
+@media (min-width: 640px) {
+  .contact-info-row {
+    flex-direction: row; /* side by side */
+  }
+  
+  .contact-info-row p:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 60%;
+    background-color: rgba(255, 255, 255, 0.3); /* thin faint line */
+  }
 }
 
+/* Links styling */
 .contact-info-row a {
   color: #ffffff;
   text-decoration: none;
@@ -112,6 +120,7 @@ body {
 .contact-info-row a:hover {
   color: var(--accent);
 }
+
 
 /* STATS CARD */
 .hero-right {
